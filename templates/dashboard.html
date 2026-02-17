@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Upload or Capture Image</h3>
+
+<form method="POST" action="/process" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" capture="camera" required>
+    <button type="submit">Process Image</button>
+</form>
+
+{% if original %}
+<h4>Original</h4>
+<img src="{{ url_for('static', filename='uploads/' + original) }}" class="img">
+
+<h4>Processed</h4>
+<img src="{{ url_for('static', filename='processed/' + processed) }}" class="img">
+
+<h4>Extracted Text</h4>
+<textarea>{{ extracted_text }}</textarea>
+{% endif %}
+
+{% endblock %}

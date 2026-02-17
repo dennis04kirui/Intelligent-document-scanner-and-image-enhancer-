@@ -1,0 +1,164 @@
+/* ----------------------------
+   Reset and Base
+------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+    color: #2f3640;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ----------------------------
+   Container
+------------------------------- */
+.auth-container {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 30px 25px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* ----------------------------
+   Headings
+------------------------------- */
+.auth-container h1 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #273c75;
+    margin-bottom: 20px;
+}
+
+.auth-container h2 {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+    color: #40739e;
+}
+
+/* ----------------------------
+   Forms
+------------------------------- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    padding: 12px 15px;
+    border: 1px solid #dcdde1;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+    border-color: #40739e;
+    box-shadow: 0 0 8px rgba(64,115,158,0.3);
+    outline: none;
+}
+
+/* ----------------------------
+   Buttons
+------------------------------- */
+button {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #40739e, #273c75);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #273c75, #40739e);
+}
+
+/* ----------------------------
+   Links
+------------------------------- */
+.auth-links {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.auth-links a {
+    color: #40739e;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+/* ----------------------------
+   Alerts
+------------------------------- */
+.alert {
+    padding: 10px 15px;
+    background: #fcdada;
+    color: #c0392b;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* ----------------------------
+   Media Queries
+------------------------------- */
+@media (max-width: 768px) {
+    .auth-container {
+        margin: 50px 20px;
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 0.95rem;
+    }
+
+    button, input {
+        font-size: 0.95rem;
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-container {
+        margin: 30px 15px;
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 0.85rem;
+    }
+
+    button, input {
+        font-size: 0.9rem;
+        padding: 8px 10px;
+    }
+}

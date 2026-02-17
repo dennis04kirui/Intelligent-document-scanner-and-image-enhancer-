@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Document Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+<div class="container">
+
+    <h1>Intelligent Document Scanner</h1>
+
+    <!-- Login/Register -->
+    {% if not session.get('user') %}
+    <h2>Login</h2>
+    <form method="POST" action="/login">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <h2>Register</h2>
+    <form method="POST" action="/register">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Register</button>
+    </form>
+    {% else %}
+
+    <p>Welcome, {{ session['user'] }}! <a href="/logout">Logout</a></p>
+
+    <!-- Upload Image -->
+    <h2>Upload Document</h2>
+    <form method="POST" enctype="multipart/form-data" action="/process">
+        <input type="file" name="image" accept="image/*" required>
+        <button type="submit">Upload & Process</button>
+    </form>
+
+    {% if processed_text %}
+    <div class="alert alert-success">
+        <h3>Processed Text:</h3>
+        <p>{{ processed_text }}</p>
+    </div>
+    {% endif %}
+
+    {% endif %}
+</div>
+</body>
+</html>
